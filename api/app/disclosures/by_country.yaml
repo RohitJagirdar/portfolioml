@@ -1,0 +1,41 @@
+# Disclosure templates — NOT legal advice. Review annually.
+global:
+  text: >
+    This tool is for educational and research purposes only. Nothing here constitutes
+    financial, investment, tax, or legal advice. Past performance does not guarantee
+    future results. All forecasts carry significant uncertainty and should not be relied
+    upon for investment decisions. Consult a qualified financial adviser before investing.
+  reviewed_date: "2025-01-01"
+
+US:
+  text: >
+    For US viewers: This service is not registered as an investment adviser with the SEC
+    or any state regulator. The content is for informational purposes only under the
+    research and educational exemption. Not a recommendation to buy or sell securities.
+  reviewed_date: "2025-01-01"
+
+GB:
+  text: >
+    For UK viewers: This content has not been approved by an FCA-authorised person.
+    It is intended for informational and research purposes only and does not constitute
+    a financial promotion under the Financial Services and Markets Act 2000.
+  reviewed_date: "2025-01-01"
+
+EU:
+  text: >
+    For EU/EEA viewers: This service is not a MiFID II investment firm or tied agent.
+    Content is for research purposes only. Not investment advice under MiFID II.
+  reviewed_date: "2025-01-01"
+
+AU:
+  text: >
+    For Australian viewers: This service does not hold an Australian Financial Services
+    Licence (AFSL). Content is general information only and does not consider your
+    objectives, financial situation or needs.
+  reviewed_date: "2025-01-01"
+
+IN:
+  text: >
+    For Indian viewers: This service is not registered with SEBI as an investment adviser
+    or research analyst. Content is for informational and research purposes only.
+  reviewed_date: "2025-01-01"

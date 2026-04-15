@@ -1,0 +1,107 @@
+{
+  "AAPL": {
+    "data": {
+      "symbol_as_requested": "AAPL",
+      "symbol_canonical": "AAPL",
+      "exchange_display_name": "NASDAQ",
+      "mic": "XNAS",
+      "country_code": "US",
+      "region_bucket": "Americas",
+      "trading_currency": "USD",
+      "timezone": "America/New_York",
+      "detection_confidence": "high",
+      "detection_notes": null
+    },
+    "cached_at": "2025-01-01T00:00:00Z"
+  },
+  "MSFT": {
+    "data": {
+      "symbol_as_requested": "MSFT",
+      "symbol_canonical": "MSFT",
+      "exchange_display_name": "NASDAQ",
+      "mic": "XNAS",
+      "country_code": "US",
+      "region_bucket": "Americas",
+      "trading_currency": "USD",
+      "timezone": "America/New_York",
+      "detection_confidence": "high",
+      "detection_notes": null
+    },
+    "cached_at": "2025-01-01T00:00:00Z"
+  },
+  "VOD.L": {
+    "data": {
+      "symbol_as_requested": "VOD.L",
+      "symbol_canonical": "VOD.L",
+      "exchange_display_name": "London Stock Exchange",
+      "mic": "XLON",
+      "country_code": "GB",
+      "region_bucket": "EMEA",
+      "trading_currency": "GBp",
+      "timezone": "Europe/London",
+      "detection_confidence": "high",
+      "detection_notes": null
+    },
+    "cached_at": "2025-01-01T00:00:00Z"
+  },
+  "7203.T": {
+    "data": {
+      "symbol_as_requested": "7203.T",
+      "symbol_canonical": "7203.T",
+      "exchange_display_name": "Tokyo Stock Exchange",
+      "mic": "XJPX",
+      "country_code": "JP",
+      "region_bucket": "APAC",
+      "trading_currency": "JPY",
+      "timezone": "Asia/Tokyo",
+      "detection_confidence": "high",
+      "detection_notes": null
+    },
+    "cached_at": "2025-01-01T00:00:00Z"
+  },
+  "SPY": {
+    "data": {
+      "symbol_as_requested": "SPY",
+      "symbol_canonical": "SPY",
+      "exchange_display_name": "NYSE Arca",
+      "mic": "XNYS",
+      "country_code": "US",
+      "region_bucket": "Americas",
+      "trading_currency": "USD",
+      "timezone": "America/New_York",
+      "detection_confidence": "high",
+      "detection_notes": null
+    },
+    "cached_at": "2025-01-01T00:00:00Z"
+  },
+  "TSLA": {
+    "data": {
+      "symbol_as_requested": "TSLA",
+      "symbol_canonical": "TSLA",
+      "exchange_display_name": "NASDAQ",
+      "mic": "XNAS",
+      "country_code": "US",
+      "region_bucket": "Americas",
+      "trading_currency": "USD",
+      "timezone": "America/New_York",
+      "detection_confidence": "high",
+      "detection_notes": null
+    },
+    "cached_at": "2025-01-01T00:00:00Z"
+  },
+  "GOOGL": {
+    "data": {
+      "symbol_as_requested": "GOOGL",
+      "symbol_canonical": "GOOGL",
+      "exchange_display_name": "NASDAQ",
+      "mic": "XNAS",
+      "country_code": "US",
+      "region_bucket": "Americas",
+      "trading_currency": "USD",
+      "timezone": "America/New_York",
+      "detection_confidence": "high",
+      "detection_notes": null
+    },
+    "cached_at": "2025-01-01T00:00:00Z"
+  }
+}

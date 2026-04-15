@@ -1,0 +1,49 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.so
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Data / cache (runtime-generated, never commit)
+api/data/ohlcv_cache/
+api/data/listing_cache.json
+
+# ML artifacts (track only small demo models)
+api/models/artifacts/*.pkl
+api/models/artifacts/*.joblib
+api/models/artifacts/*.bin
+
+# Node
+node_modules/
+web/node_modules/
+web/dist/
+web/.vite/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+
+# Docs build
+docs/_build/
