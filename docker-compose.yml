@@ -6,7 +6,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - CORS_ORIGINS=http://localhost:5173,http://localhost:80
+      - CORS_ORIGINS=["http://localhost:5173","http://localhost:80"]
       - DEMO_MODE=${DEMO_MODE:-false}
       - LLM_ENABLED=${LLM_ENABLED:-false}
       - LLM_PROVIDER=${LLM_PROVIDER:-openai}
