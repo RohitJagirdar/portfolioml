@@ -118,11 +118,12 @@ async def generic_exception_handler(request: Request, exc: Exception):
 
 
 # ── Routers ──────────────────────────────────────────────────────────────────
-from app.routes import health, analyze, jobs  # noqa: E402 — after app creation
+from app.routes import health, analyze, jobs, fx  # noqa: E402 — after app creation
 
 app.include_router(health.router, prefix="/api/v1")
 app.include_router(analyze.router, prefix="/api/v1")
 app.include_router(jobs.router, prefix="/api/v1")
+app.include_router(fx.router, prefix="/api/v1")
 
 # NOTE: Rate limiting is not implemented in v1.
 # For public deployments add slowapi middleware or an nginx rate-limit layer.

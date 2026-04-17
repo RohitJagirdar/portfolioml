@@ -1,4 +1,5 @@
-import { AlertTriangle } from 'lucide-react'
+import { useState } from 'react'
+import { AlertTriangle, ChevronDown, ChevronUp, ArrowLeftRight } from 'lucide-react'
 import { useStore } from '@/store/useStore'
 import { useJobPolling } from '@/hooks/useAnalysis'
 import { HoldingsTable } from './HoldingsTable'
@@ -7,12 +8,14 @@ import { DisclosureBlock } from './DisclosureBlock'
 import { ExportButtons } from './ExportButtons'
 import { SkeletonCard } from './SkeletonCard'
 import { ErrorState } from './ErrorState'
+import { CurrencyConverter } from './CurrencyConverter'
 
 export function ResultsDashboard() {
   const jobId = useStore((s) => s.jobId)
   const result = useStore((s) => s.result)
   const reset = useStore((s) => s.reset)
   const { data: job, isError } = useJobPolling(jobId)
+  const [converterOpen, setConverterOpen] = useState(false)
 
   if (isError) {
     return (
@@ -87,6 +90,28 @@ export function ResultsDashboard() {
           <ExportButtons result={result} />
         </div>
         <RecommendationsTable recommendations={recommendations} />
+      </section>
+
+      {/* Currency Converter */}
+      <section>
+        <button
+          onClick={() => setConverterOpen(o => !o)}
+          className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"
+        >
+          <div className="flex items-center gap-2">
+            <ArrowLeftRight size={15} className="text-[var(--color-primary)]" />
+            <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              Currency Converter
+            </span>
+            <span className="text-xs text-slate-400">— 35 currencies · live rates</span>
+          </div>
+          {converterOpen ? <ChevronUp size={15} className="text-slate-400" /> : <ChevronDown size={15} className="text-slate-400" />}
+        </button>
+        {converterOpen && (
+          <div className="mt-3">
+            <CurrencyConverter />
+          </div>
+        )}
       </section>
 
       {/* Disclosures */}

@@ -109,6 +109,17 @@ export interface JobRecord {
   error: ApiError | null;
 }
 
+export interface CurrencyMeta {
+  name: string;
+  symbol: string;
+  flag: string;
+}
+
+export interface FxRatesResponse {
+  base: string;
+  rates: Record<string, number>;
+}
+
 export interface AnalyzeParams {
   budget: number;
   num_stocks: number;

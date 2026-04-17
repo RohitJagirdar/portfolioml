@@ -1,4 +1,4 @@
-import type { JobRecord, ApiError, AnalyzeParams } from '@/types/api'
+import type { JobRecord, ApiError, AnalyzeParams, FxRatesResponse, CurrencyMeta } from '@/types/api'
 
 const BASE = (import.meta.env.VITE_API_URL ?? 'http://localhost:8000') + '/api/v1'
 
@@ -44,4 +44,14 @@ export async function submitJob(
 export async function getJob(jobId: string): Promise<JobRecord> {
   const res = await fetch(`${BASE}/jobs/${jobId}`)
   return handleResponse<JobRecord>(res)
+}
+
+export async function getFxRates(base: string): Promise<FxRatesResponse> {
+  const res = await fetch(`${BASE}/fx/rates?base=${encodeURIComponent(base)}`)
+  return handleResponse<FxRatesResponse>(res)
+}
+
+export async function getFxCurrencies(): Promise<{ currencies: Record<string, CurrencyMeta> }> {
+  const res = await fetch(`${BASE}/fx/currencies`)
+  return handleResponse<{ currencies: Record<string, CurrencyMeta> }>(res)
 }
