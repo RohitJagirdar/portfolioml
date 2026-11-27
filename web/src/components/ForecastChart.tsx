@@ -1,151 +1,59 @@
-import {
-  ComposedChart,
-  Area,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  ReferenceLine,
-} from 'recharts'
-import type { HorizonForecast } from '@/types/api'
-import { formatCurrency } from '@/theme/tokens'
+// One horizontal bar per horizon: the shaded span is the 5th–95th percentile price,
+// the dark tick is the median, and the dashed line is today's price.
+// Plain divs positioned with percentages, so there is no chart library to learn.
+
+import type { Pick } from '../api'
+import { inr } from '../format'
+
+const HORIZONS = [
+  ['1m', '1 month'],
+  ['6m', '6 months'],
+  ['1y', '1 year'],
+] as const
 
 interface Props {
-  forecasts: Record<string, HorizonForecast>
-  currency: string
-  ticker: string
+  price: number
+  forecasts: Pick['forecasts']
 }
 
-const HORIZON_ORDER = ['1m', '6m', '1y', '5y']
-
-export function ForecastChart({ forecasts, currency, ticker }: Props) {
-  const ordered = HORIZON_ORDER.filter((h) => h in forecasts)
-
-  const data = ordered.map((key) => {
-    const f = forecasts[key]
-    return {
-      label: f.label,
-      key,
-      lower: f.lower,
-      median: f.median,
-      upper: f.upper,
-      band: [f.lower, f.upper] as [number, number],
-    }
-  })
-
-  // For the area chart, we need [lower, upper] as a range
-  const chartData = ordered.map((key) => {
-    const f = forecasts[key]
-    return {
-      label: f.label,
-      lower: f.lower,
-      median: f.median,
-      upper: f.upper,
-      // Recharts area with two data keys for the band
-      lowerVal: f.lower,
-      upperVal: f.upper,
-    }
-  })
-
-  const allValues = chartData.flatMap((d) => [d.lower, d.upper])
-  const yMin = Math.floor(Math.min(...allValues) * 0.93)
-  const yMax = Math.ceil(Math.max(...allValues) * 1.07)
-
-  const scenarioKey = '5y'
-  const hasScenario = scenarioKey in forecasts
-
-  const fmtY = (v: number) => {
-    if (v >= 1000) return `${(v / 1000).toFixed(1)}k`
-    return v.toFixed(0)
-  }
-
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (!active || !payload?.length) return null
-    const d = chartData.find((r) => r.label === label)
-    if (!d) return null
-    return (
-      <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] shadow-lg px-3 py-2 text-sm">
-        <p className="font-semibold mb-1">{label}</p>
-        <p className="text-green-600 dark:text-green-400">↑ {formatCurrency(d.upper, currency)}</p>
-        <p className="text-[var(--color-primary)] font-medium">● {formatCurrency(d.median, currency)}</p>
-        <p className="text-red-500 dark:text-red-400">↓ {formatCurrency(d.lower, currency)}</p>
-      </div>
-    )
-  }
+export function ForecastChart({ price, forecasts }: Props) {
+  // Every bar shares one scale, from the lowest low to the highest high.
+  const all = HORIZONS.flatMap(([key]) => [forecasts[key].low, forecasts[key].high])
+  const min = Math.min(price, ...all)
+  const max = Math.max(price, ...all)
+  const position = (value: number) => `${((value - min) / (max - min)) * 100}%`
 
   return (
-    <div className="w-full">
-      <ResponsiveContainer width="100%" height={260}>
-        <ComposedChart data={chartData} margin={{ top: 8, right: 16, bottom: 4, left: 8 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" opacity={0.6} />
-          <XAxis
-            dataKey="label"
-            tick={{ fontSize: 11, fill: 'var(--color-muted)', fontFamily: 'IBM Plex Mono' }}
-            tickLine={false}
-          />
-          <YAxis
-            domain={[yMin, yMax]}
-            tickFormatter={fmtY}
-            tick={{ fontSize: 11, fill: 'var(--color-muted)', fontFamily: 'IBM Plex Mono' }}
-            tickLine={false}
-            axisLine={false}
-            width={48}
-          />
-          <Tooltip content={<CustomTooltip />} />
-
-          {/* Confidence band — upper */}
-          <Area
-            dataKey="upperVal"
-            stroke="none"
-            fill="var(--color-primary)"
-            fillOpacity={0.12}
-            legendType="none"
-            isAnimationActive={false}
-            name="Upper (95th pct)"
-          />
-          {/* Confidence band — lower (stacked to create fill between lower and upper) */}
-          <Area
-            dataKey="lowerVal"
-            stroke="none"
-            fill="var(--color-bg)"
-            fillOpacity={1}
-            legendType="none"
-            isAnimationActive={false}
-            name="Lower (5th pct)"
-          />
-
-          {/* Median line */}
-          <Line
-            type="monotone"
-            dataKey="median"
-            stroke="var(--color-primary)"
-            strokeWidth={2}
-            dot={{ r: 4, fill: 'var(--color-primary)', strokeWidth: 0 }}
-            activeDot={{ r: 6 }}
-            name="Median"
-          />
-
-          {/* Scenario reference for 5Y */}
-          {hasScenario && (
-            <ReferenceLine
-              x={forecasts['5y'].label}
-              stroke="var(--color-warning)"
-              strokeDasharray="4 4"
-              label={{ value: 'scenario', position: 'insideTopRight', fontSize: 9, fill: 'var(--color-warning)' }}
-            />
-          )}
-
-          <Legend
-            wrapperStyle={{ fontSize: 11, color: 'var(--color-muted)' }}
-            formatter={(value) => value}
-          />
-        </ComposedChart>
-      </ResponsiveContainer>
-      <p className="text-xs text-center text-[var(--color-muted)] mt-1 italic">
-        GBM analytical 90% confidence band · {ticker} · Not financial advice
+    <div className="space-y-4">
+      {HORIZONS.map(([key, label]) => {
+        const f = forecasts[key]
+        return (
+          <div key={key}>
+            <div className="mb-1 flex justify-between text-xs text-slate-500">
+              <span>{label}</span>
+              <span className="tabular-nums">
+                {inr(f.low)} – <strong>{inr(f.median)}</strong> – {inr(f.high)}
+              </span>
+            </div>
+            <div className="relative h-4 rounded bg-slate-100 dark:bg-slate-800">
+              <div
+                className="absolute inset-y-0 rounded bg-blue-200 dark:bg-blue-900"
+                style={{ left: position(f.low), right: `calc(100% - ${position(f.high)})` }}
+              />
+              <div
+                className="absolute inset-y-0 w-0.5 bg-blue-700 dark:bg-blue-300"
+                style={{ left: position(f.median) }}
+              />
+              <div
+                className="absolute -inset-y-1 border-l border-dashed border-slate-500"
+                style={{ left: position(price) }}
+              />
+            </div>
+          </div>
+        )
+      })}
+      <p className="text-xs text-slate-500">
+        Dashed line: today ({inr(price)}). Shaded: 90% range. Tick: median.
       </p>
     </div>
   )

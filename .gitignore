@@ -19,20 +19,15 @@ htmlcov/
 .env.local
 .env.*.local
 
-# Data / cache (runtime-generated, never commit)
-api/data/ohlcv_cache/
-api/data/listing_cache.json
-
-# ML artifacts (track only small demo models)
-api/models/artifacts/*.pkl
-api/models/artifacts/*.joblib
-api/models/artifacts/*.bin
+# Price cache (runtime-generated, never commit)
+api/data/prices/
 
 # Node
 node_modules/
 web/node_modules/
 web/dist/
 web/.vite/
+web/*.tsbuildinfo
 
 # IDE
 .idea/

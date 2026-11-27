@@ -2,6 +2,6 @@
 __pycache__/
 *.pyc
 .env
-data/ohlcv_cache/
+data/
 tests/
 *.egg-info/

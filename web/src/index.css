@@ -1,70 +1,40 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --color-surface: #ffffff;
-  --color-border: #e2e8f0;
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-success: #16a34a;
-  --color-danger: #dc2626;
-  --color-warning: #d97706;
-  --color-muted: #64748b;
-  --color-bg: #f8fafc;
-}
-
-[data-theme="dark"] {
-  --color-surface: #1e2433;
-  --color-border: #2d3748;
-  --color-primary: #60a5fa;
-  --color-primary-hover: #93c5fd;
-  --color-success: #4ade80;
-  --color-danger: #f87171;
-  --color-warning: #fbbf24;
-  --color-muted: #94a3b8;
-  --color-bg: #111827;
-}
-
 body {
-  font-family: 'DM Sans', system-ui, sans-serif;
-  background-color: var(--color-bg);
-  color: #1a202c;
+  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
 }
 
-[data-theme="dark"] body {
-  color: #e2e8f0;
-}
-
-.font-mono {
-  font-variant-numeric: tabular-nums;
-}
-
-@layer utilities {
-  .shimmer-bg {
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.4) 50%,
-      rgba(255, 255, 255, 0) 100%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
+/* Small shared building blocks, so components stay readable. */
+@layer components {
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900;
   }
-
-  [data-theme="dark"] .shimmer-bg {
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.08) 50%,
-      rgba(255, 255, 255, 0) 100%
-    );
-    background-size: 200% 100%;
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-600 dark:text-slate-400;
   }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-800;
+  }
+  .button {
+    @apply rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50;
+  }
+  .button-secondary {
+    @apply rounded-lg border border-slate-300 px-4 py-2 font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800;
+  }
+  .table {
+    @apply w-full text-sm;
+  }
+  .table th {
+    @apply border-b border-slate-200 px-2 py-2 text-left font-medium text-slate-500 dark:border-slate-800;
+  }
+  .table td {
+    @apply border-b border-slate-100 px-2 py-2 tabular-nums dark:border-slate-800;
+  }
 }

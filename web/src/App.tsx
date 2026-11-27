@@ -1,64 +1,50 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { useTheme } from '@/hooks/useTheme'
-import { useStore } from '@/store/useStore'
-import { Header } from '@/components/Header'
-import { UploadStep } from '@/components/UploadStep'
-import { ParametersStep } from '@/components/ParametersStep'
-import { ResultsDashboard } from '@/components/ResultsDashboard'
+// The app has three screens: the form, a progress bar while the analysis runs, and the results.
+//
+//   AnalyzeForm --submit--> analyze() in api.ts --polls job--> Results
+//                                 |
+//                           ProgressBar (while running)
 
-const stepVariants = {
-  enter: { opacity: 0, y: 12 },
-  center: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -8 },
-}
+import { useState } from 'react'
+import { analyze, type Result, type Settings } from './api'
+import { AnalyzeForm } from './components/AnalyzeForm'
+import { ProgressBar } from './components/ProgressBar'
+import { Results } from './components/Results'
+
+type Screen =
+  | { name: 'form'; error?: string }
+  | { name: 'running'; percent: number; step: string }
+  | { name: 'results'; result: Result }
 
 export default function App() {
-  useTheme() // syncs data-theme attr on <html>
-  const currentStep = useStore((s) => s.currentStep)
+  const [screen, setScreen] = useState<Screen>({ name: 'form' })
+
+  async function run(file: File, settings: Settings) {
+    setScreen({ name: 'running', percent: 0, step: 'Uploading' })
+    try {
+      const result = await analyze(file, settings, (percent, step) =>
+        setScreen({ name: 'running', percent, step }),
+      )
+      setScreen({ name: 'results', result })
+    } catch (err) {
+      setScreen({ name: 'form', error: (err as Error).message })
+    }
+  }
 
   return (
-    <div className="min-h-screen bg-[var(--color-bg)] transition-colors duration-200">
-      <Header />
-      <main className="max-w-7xl mx-auto px-4 py-8">
-        <AnimatePresence mode="wait">
-          {currentStep === 0 && (
-            <motion.div
-              key="upload"
-              variants={stepVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-            >
-              <UploadStep />
-            </motion.div>
-          )}
-          {currentStep === 1 && (
-            <motion.div
-              key="params"
-              variants={stepVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-            >
-              <ParametersStep />
-            </motion.div>
-          )}
-          {currentStep === 2 && (
-            <motion.div
-              key="results"
-              variants={stepVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-            >
-              <ResultsDashboard />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </main>
+    <div className="mx-auto max-w-5xl px-4 py-8">
+      <header className="mb-8">
+        <h1 className="text-2xl font-bold">PortfolioML</h1>
+        <p className="text-slate-500">
+          Score your NSE/BSE holdings and find new ideas from the NIFTY 100. Educational project,
+          not investment advice.
+        </p>
+      </header>
+
+      {screen.name === 'form' && <AnalyzeForm onSubmit={run} error={screen.error} />}
+      {screen.name === 'running' && <ProgressBar percent={screen.percent} step={screen.step} />}
+      {screen.name === 'results' && (
+        <Results result={screen.result} onStartOver={() => setScreen({ name: 'form' })} />
+      )}
     </div>
   )
 }
