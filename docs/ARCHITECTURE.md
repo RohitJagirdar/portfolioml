@@ -41,11 +41,27 @@ The browser polls because the first run downloads about 100 price histories, whi
 7. **Explanation** (`explain.explain`): a template sentence, or Claude when enabled. If the
    Claude call fails, the template is used.
 
+## Backtest (`backtest.py`)
+
+A walk-forward simulation that reuses `signals.score` and `recommend.pick_new_stocks`, so it
+tests exactly what the app recommends.
+
+1. **Plan** (`plan_trades`): every 21 trading days, score all stocks using prices up to that
+   day only, and choose the top N. Trades happen at the *next* day's close, so the strategy
+   never uses a price it couldn't have seen. A test checks this by changing future prices and
+   confirming the picks don't change.
+2. **Simulate** (`simulate`): each pick gets 1/N of the portfolio; unused slots stay in cash.
+   Each position tracks its value and cost basis. Selling books a realised gain, and tax is
+   settled every 1 April, with losses carried forward. At the end everything is sold and
+   taxed, so the final number is what you would actually keep.
+3. **Costs**: STT 0.1% each side, stamp duty 0.015% on buys, about 0.005% exchange/SEBI/GST,
+   and optional brokerage (`--brokerage`). Strategy gains are taxed at the 20% short-term rate;
+   the buy-and-hold ETF benchmark pays 12.5% long-term tax when sold.
+
 ## Known weaknesses
 
 - **Momentum is not a proven edge** on its own, and the score's weights were chosen by hand.
-  The next step is a walk-forward backtest against the NIFTY 50 that includes costs: brokerage,
-  STT, and short-term capital-gains tax.
+  Tuning them until the backtest looks good would just overfit the past.
 - **The forecast assumes the next year looks like the last one.** After a strong run, the
   median will look optimistic.
 - **Survivorship bias:** the universe is today's NIFTY 100, so a backtest over past years

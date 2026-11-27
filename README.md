@@ -63,6 +63,20 @@ and each step lives in its own small module:
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the scoring formula and its limits.
 
+## Backtest
+
+Does the score actually beat just buying the index? [`api/app/backtest.py`](api/app/backtest.py)
+replays it month by month, using only prices available at the time, with Indian trading costs
+and capital-gains tax, against a NIFTY 50 ETF (NIFTYBEES):
+
+```bash
+cd api && python -m app.backtest --years 8 --picks 10 --risk balanced
+```
+
+It prints CAGR, volatility, Sharpe, max drawdown and what ₹1,00,000 would have become, before
+costs, after costs, and after tax. The first run downloads ~8 years of prices for 100 stocks.
+Results so far: _not yet run on live data._
+
 ## Tests
 
 ```bash
@@ -88,8 +102,8 @@ See [`.env.example`](.env.example). The ones you're likely to change:
 
 ## Limitations
 
-- **The score has not been backtested yet.** Don't trade on it until it has been compared against
-  the NIFTY 50 after costs.
+- **Backtests are optimistic.** The universe is today's NIFTY 100 (survivorship bias), and the
+  score's weights were chosen by hand. Treat a good backtest as "not ruled out", not "proven".
 - Yahoo Finance data is unofficial and can have gaps or bad adjustments.
 - The NIFTY 100 list in `api/app/universe.py` is maintained by hand; refresh it from niftyindices.com.
 - Jobs are kept in memory: one server process, lost on restart.
